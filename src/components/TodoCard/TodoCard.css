@@ -1,0 +1,82 @@
+.todo-card {
+
+    width: 330px;
+    padding: 18px 20px 20px;
+    background: #ffffff;
+    border-radius: 22px;
+    margin: 30%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.todo-card-header {
+  width: 100%;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title-row h1 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+}
+
+.menu-button {
+  border: none;
+  background: transparent;
+
+  font-size: 22px;
+  color: #555;
+
+  cursor: pointer;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  font-size: 11px;
+  color: #888;
+}
+
+.date,
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.todo-list {
+  margin-top: 22px;
+}
+
+.add-task-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  margin-top: 18px;
+
+  border: none;
+  background: transparent;
+
+  font-size: 14px;
+  color: #333;
+
+  cursor: pointer;
+}
+
+.add-task-button span {
+  font-size: 23px;
+  font-weight: 300;
+}

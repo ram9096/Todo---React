@@ -1,0 +1,63 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 58px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.todo-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.todo-title {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+.todo-time {
+  font-size: 11px;
+  color: #999;
+}
+
+.todo-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1.5px solid #cfcfcf;
+  border-radius: 50%;
+
+  background: white;
+
+  font-size: 17px;
+  color: #20b878;
+
+  cursor: pointer;
+}
+
+/* Completed task */
+
+.todo-item.completed .todo-title {
+  color: #aaa;
+  text-decoration: line-through;
+}
+
+.todo-item.completed .todo-time {
+  color: #bbb;
+}
+
+.todo-item.completed .todo-checkbox {
+  border-color: #45c98a;
+  background: #dff8eb;
+}
