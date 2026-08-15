@@ -61,3 +61,26 @@
   border-color: #45c98a;
   background: #dff8eb;
 }
+
+.edit-btn {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.edit-btn:hover {
+    background-color: #f0f0f0;
+    color: #222;
+}
+
+.todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

@@ -10,6 +10,8 @@ function TodoCard(){
     const [modalOpen,setModalOpen] = useState(false)
     const [todo,setTodo] = useState<ITodo[]>([])
 
+    const [editingTodo,setEditingTodo] = useState<ITodo|null>(null)
+
     function addTask(title:string,deadline:string){
         const newTodo: ITodo = {
             id:crypto.randomUUID(),
@@ -34,7 +36,40 @@ function TodoCard(){
             setTodo(JSON.parse(savedTodo))
         }
     },[])
-    
+
+    const toggleTodo = (id:string)=>{
+        
+        setTodo((prev)=>{
+            const updatedTodo = prev.map((todo)=>todo.id==id?{...todo,completed:!todo.completed}:todo)
+            localStorage.setItem("Todos",JSON.stringify(updatedTodo))
+            return updatedTodo 
+        })
+
+    }
+
+    const toggleEditTask = (id:string)=>{
+        const task = todo.find((item)=>item.id == id)
+        if(task){
+            setEditingTodo(task)
+            setModalOpen(true)
+        }
+    }
+    function editTask(id:string,title:string,deadline:string){
+        setTodo((prev)=>{
+            const updatedTodo = prev.map((todo)=>todo.id==id?{...todo,title,deadline}:todo)
+            localStorage.setItem("Todos",JSON.stringify(updatedTodo))
+            return updatedTodo 
+        })
+        setModalOpen(false)
+    }
+
+    function deleteTodo(id:string){
+        setTodo((prev)=>{
+            const updatedTodo = prev.filter((todo)=>todo.id!=id)
+            localStorage.setItem("Todos",JSON.stringify(updatedTodo))
+            return updatedTodo
+        })
+    }
     return(
         <div className="todo-card">
             <div className="todo-card-header">
@@ -51,17 +86,20 @@ function TodoCard(){
 
             <div className="todo-list">
                 {todo.map((todos)=>(
-                    <TodoItem id={todos.id} title={todos.title} deadline={todos.deadline} completed={todos.completed} />
+                    <TodoItem key={todos.id} id={todos.id} title={todos.title} deadline={todos.deadline} completed={todos.completed} onToggle={toggleTodo}  editToggle={toggleEditTask} deleteTodo={deleteTodo}/>
                 ))}
                 
             </div>
 
-            <button className="add-task-button" onClick={()=>setModalOpen(true)}>
+            <button className="add-task-button" onClick={()=>{
+                setEditingTodo(null)
+                setModalOpen(true)
+            }}>
                 <span>+</span>
                 Add Task
             </button>
 
-            <AddTaskModal isOpen={modalOpen} onClose={()=>setModalOpen(false)} onTaskAdd={addTask}/>
+            <AddTaskModal editingTodo={editingTodo} isOpen={modalOpen} onClose={()=>setModalOpen(false)} onTaskAdd={addTask} onEdit={editTask}/>
         </div>
     )
 }
